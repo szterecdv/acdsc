@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapcsolat - Családi Tisztaság</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="fo-fejlec">
+        <a href="index.html" id="oldal-logo"><span id="logo-ikon">🏠</span> CSALÁDI TISZTASÁG</a>
+        <nav id="navigacio">
+            <ul>
+                <li><a href="index.html">Kezdőlap</a></li>
+                <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
+                <li><a href="rolunk.html">Rólunk</a></li>
+                <li><a href="velemenyek.html">Vélemények</a></li>
+                <li><a href="kapcsolat.html" class="aktiv">Kapcsolat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="oldal-tartalom">
+        <h2 id="oldal-cim">Kapcsolat</h2>
+        <p id="oldal-alcim">Vegye fel velünk a kapcsolatot, és kérjen egyéni árajánlatot.</p>
+
+        <div id="kapcsolat-elrendezes">
+            
+            <div id="kapcs-info-box" class="anim-elem">
+                <h3>Keressen minket bizalommal!</h3>
+                <p>Bármilyen kérdése van, vagy egyedi igényekkel fordulna hozzánk, örömmel állunk rendelkezésére.</p>
+                
+                <ul id="adat-lista">
+                    <li><strong>📞 Telefon:</strong> <a href="tel:+36301234567" style="color: #00f2fe; text-decoration: none; font-weight: 600;">+36 30 123 4567</a></li>
+                    <li><strong>📧 E-mail:</strong> <a href="mailto:info@csaladitisztasag.hu" style="color: #00f2fe; text-decoration: none; font-weight: 600;">info@csaladitisztasag.hu</a></li>
+                    <li><strong>📍 Terület:</strong> Budapest és környéke</li>
+                    <li><strong>🕒 Időpontok:</strong> Hétfő - Péntek: 08:00 - 18:00</li>
+                </ul>
+            </div>
+
+            <div id="kapcs-urlap-box" class="anim-elem">
+                <form action="https://formspree.io/f/xeewpzqv" method="POST" id="kapcs-form">
+                    <input type="hidden" name="_next" value="http://127.0.0.1:5500/koszonjuk.html"> <input type="text" name="name" placeholder="Az Ön neve" required>
+                    <input type="email" name="email" placeholder="E-mail címe" required>
+                    <input type="text" name="phone" placeholder="Telefonszáma">
+                    <textarea id="uzenet-mezo" name="message" placeholder="Üzenet vagy részletek (pl. takarítandó terület mérete, szolgáltatás típusa...)" rows="6" required></textarea>
+                    <button type="submit" id="gomb-turkiz" style="width: 100%;">Ajánlatkérés elküldése</button>
+                </form>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer id="fo-lablec">
+        <p>&copy; 2026 Családi Tisztaság. Minden jog fenntartva.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

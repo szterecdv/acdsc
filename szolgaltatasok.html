@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szolgáltatásaink - Családi Tisztaság</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="fo-fejlec">
+        <a href="index.html" id="oldal-logo"><span id="logo-ikon">🏠</span> CSALÁDI TISZTASÁG</a>
+        <nav id="navigacio">
+            <ul>
+                <li><a href="index.html">Kezdőlap</a></li>
+                <li><a href="szolgaltatasok.html" class="aktiv">Szolgáltatások</a></li>
+                <li><a href="rolunk.html">Rólunk</a></li>
+                <li><a href="velemenyek.html">Vélemények</a></li>
+                <li><a href="kapcsolat.html">Kapcsolat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="oldal-tartalom">
+        <h2 id="oldal-cim">Miben Segíthetünk?</h2>
+        <p id="oldal-alcim">Kattintson a részletekért, és tekintse meg referenciamunkáinkat.</p>
+
+        <div id="szolg-racs-uj">
+            
+            <div id="kartya-iroda" class="anim-elem">
+                <div class="uj-ikon">🏢</div>
+                <h3>Irodatakarítás</h3>
+                <p>Kifogástalan higiénia és tiszta környezet a produktív munkához.</p>
+                <button class="szolg-gomb" data-modal="modal-iroda">Részletek & Referenciák</button>
+            </div>
+
+            <div id="kartya-maganhaz" class="anim-elem">
+                <div class="uj-ikon">🏠</div>
+                <h3>Magánház takarítás</h3>
+                <p>Otthona ragyogása, miközben Ön a családjával pihenhet.</p>
+                <button class="szolg-gomb" data-modal="modal-maganhaz">Részletek & Referenciák</button>
+            </div>
+
+            <div id="kartya-ablak" class="anim-elem">
+                <div class="uj-ikon">🪟</div>
+                <h3>Ablaktisztítás</h3>
+                <p>Kristálytiszta kilátás és csíkmentes ragyogás pillanatok alatt.</p>
+                <button class="szolg-gomb" data-modal="modal-ablak">Részletek & Referenciák</button>
+            </div>
+
+            <div id="kartya-reluxa" class="anim-elem">
+                <div class="uj-ikon">🧹</div>
+                <h3>Reluxatisztítás</h3>
+                <p>Por- és allergiamentes árnyékolók precíz portalanítással.</p>
+                <button class="szolg-gomb" data-modal="modal-reluxa">Részletek & Referenciák</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal-iroda" class="modal-hatter">
+        <div class="modal-ablak">
+            <button class="modal-bezar">&times;</button>
+            <div class="modal-tartalom">
+                <div class="modal-leiras">
+                    <span class="modal-mini-cim">Szolgáltatás részletek</span>
+                    <h2>Irodatakarítás</h2>
+                    <p>Egy tiszta iroda nemcsak a cég imázsát növeli, de a munkatársak egészségét és teljesítményét is javítja. Vállaljuk irodaházak, üzlethelyiségek rendszeres vagy eseti takarítását.</p>
+                    <ul class="modal-lista">
+                        <li>📌 Íróasztalok és informatikai eszközök fertőtlenítése</li>
+                        <li>📌 Padlófelületek porszívózása és nedves felmosása</li>
+                        <li>📌 Közös konyhák, étkezők teljes körű tisztítása</li>
+                        <li>📌 Mosdók higiéniai fertőtlenítése és feltöltése</li>
+                    </ul>
+                    <a href="kapcsolat.html?szolg=iroda" id="gomb-turkiz" style="margin-top: 20px; text-align:center;">Ajánlatot kérek</a>
+                </div>
+                <div class="modal-galeria">
+                    <h3>Referenciáink</h3>
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Iroda referencia 1">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80" alt="Iroda referencia 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-maganhaz" class="modal-hatter">
+        <div class="modal-ablak">
+            <button class="modal-bezar">&times;</button>
+            <div class="modal-tartalom">
+                <div class="modal-leiras">
+                    <span class="modal-mini-cim">Szolgáltatás részletek</span>
+                    <h2>Magánház takarítás</h2>
+                    <p>Bízza ránk az otthoni nagytakarítást vagy a rendszeres heti karbantartást. Családi vállalkozásunk garancia a diszkrécióra és a makulátlan tisztaságra.</p>
+                    <ul class="modal-lista">
+                        <li>📌 Alapos portalanítás minden bútoron és felületen</li>
+                        <li>📌 Konyhai zsírtalanítás és gépek külső tisztítása</li>
+                        <li>📌 Fürdőszoba és WC teljes körű vízkőtelenítése</li>
+                        <li>📌 Pókhálózás, ajtók, kilincsek és kapcsolók áttörlése</li>
+                    </ul>
+                    <a href="kapcsolat.html?szolg=maganhaz" id="gomb-turkiz" style="margin-top: 20px; text-align:center;">Ajánlatot kérek</a>
+                </div>
+                <div class="modal-galeria">
+                    <h3>Referenciáink</h3>
+                    <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80" alt="Ház referencia 1">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Ház referencia 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-ablak" class="modal-hatter">
+        <div class="modal-ablak">
+            <button class="modal-bezar">&times;</button>
+            <div class="modal-tartalom">
+                <div class="modal-leiras">
+                    <span class="modal-mini-cim">Szolgáltatás részletek</span>
+                    <h2>Ablaktisztítás</h2>
+                    <p>Vállaljuk üvegfelületek csíkmentes tisztítását, akár nehezen elérhető helyeken is. Legyen szó családi házról vagy irodáról, ragyogó eredményt biztosítunk.</p>
+                    <ul class="modal-lista">
+                        <li>📌 Üvegfelületek külső és belső tisztítása</li>
+                        <li>📌 Ablakkeretek, gumitömítések és párkányok lemosása</li>
+                        <li>📌 Redőnyök, reluxák, külső zsaluziák áttörlése</li>
+                        <li>📌 Ragasztómaradványok, makacs szennyeződések eltávolítása</li>
+                    </ul>
+                    <a href="kapcsolat.html?szolg=ablak" id="gomb-turkiz" style="margin-top: 20px; text-align:center;">Ajánlatot kérek</a>
+                </div>
+                <div class="modal-galeria">
+                    <h3>Referenciáink</h3>
+                    <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80" alt="Ablak referencia 1">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Ablak referencia 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-reluxa" class="modal-hatter">
+        <div class="modal-ablak">
+            <button class="modal-bezar">&times;</button>
+            <div class="modal-tartalom">
+                <div class="modal-leiras">
+                    <span class="modal-mini-cim">Szolgáltatás részletek</span>
+                    <h2>Reluxatisztítás</h2>
+                    <p>Az árnyékolók gyűjtik leginkább a port, ami allergiát okozhat. Speciális technikánkkal anélkül varázsoljuk őket pormentessé, hogy le kellene szerelni a lamellákat.</p>
+                    <ul class="modal-lista">
+                        <li>📌 Vízszintes és függőleges lamellák mikroszálas tisztítása</li>
+                        <li>📌 Zsíros konyhai és utcai lerakódások vegyszeres olása</li>
+                        <li>📌 Szerkezetek és zsinórok óvatos tisztítása</li>
+                        <li>📌 Gyors, pormentes munkavégzés a helyszínen</li>
+                    </ul>
+                    <a href="kapcsolat.html?szolg=reluxa" id="gomb-turkiz" style="margin-top: 20px; text-align:center;">Ajánlatot kérek</a>
+                </div>
+                <div class="modal-galeria">
+                    <h3>Referenciáink</h3>
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Reluxa referencia 1">
+                    <img src="https://images.unsplash.com/photo-1534349762230-e09ff054218b?auto=format&fit=crop&w=600&q=80" alt="Reluxa referencia 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="fo-lablec">
+        <p>&copy; 2026 Családi Tisztaság. Minden jog fenntartva.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

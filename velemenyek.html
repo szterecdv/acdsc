@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vélemények - Családi Tisztaság</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Modern, letisztult űrlap elemek a CSS felülírására */
+        .modern-input {
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background-color: rgba(15, 23, 42, 0.6) !important;
+            color: #ffffff !important;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .modern-input:focus {
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+        .urlap-sor {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .urlap-sor { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        /* Akció gombok a kártyákon */
+        .akcio-gombok {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .M-gomb {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .gomb-szerkeszt { background: #eab308; color: #0f172a; }
+        .gomb-szerkeszt:hover { background: #ca8a04; }
+        .gomb-torol { background: #ef4444; color: white; }
+        .gomb-torol:hover { background: #b91c1c; }
+
+        /* Üres állapot üzenet */
+        #ures-allapot {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+            font-style: italic;
+            border: 1px dashed rgba(255,255,255,0.1);
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="fo-fejlec">
+        <a href="index.html" id="oldal-logo"><span id="logo-ikon">🏠</span> CSALÁDI TISZTASÁG</a>
+        <nav id="navigacio">
+            <ul>
+                <li><a href="index.html">Kezdőlap</a></li>
+                <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
+                <li><a href="rolunk.html">Rólunk</a></li>
+                <li><a href="velemenyek.html" class="aktiv">Vélemények</a></li>
+                <li><a href="kapcsolat.html">Kapcsolat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="oldal-tartalom">
+        <h2 id="oldal-cim">Ügyfeleink Véleménye</h2>
+        <p id="oldal-alcim">Olvassa el ügyfeleink visszajelzéseit, vagy ossza meg saját tapasztalatait alul.</p>
+
+        <!-- FELSŐ RÉSZ: ITT JELENNEK MEG A VÉLEMÉNYEK -->
+        <div id="velemenyek-kontener" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; margin-bottom: 80px;">
+            <!-- Ide töltődnek be a vélemények dinamikusan -->
+        </div>
+
+        <hr style="border: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent); margin-bottom: 60px;">
+
+        <!-- ALSÓ RÉSZ: BEKÜLDŐ ŰRLAP -->
+        <div style="max-width: 700px; margin: 0 auto; background: rgba(15, 23, 42, 0.4); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05);">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; margin-bottom: 10px; text-align: center;">Mondja el a véleményét</h3>
+            <p style="color: #94a3b8; text-align: center; margin-bottom: 30px; font-size: 15px;">Értékelése sokat segít munkánk folyamatos fejlesztésében.</p>
+            
+            <form id="velemeny-form">
+                <!-- Rejtett mező annak követésére, ha épp szerkesztünk egy véleményt -->
+                <input type="hidden" id="szerkeszt-index" value="-1">
+
+                <div class="urlap-sor">
+                    <input type="text" id="v-nev" class="modern-input" placeholder="Az Ön neve / Cég neve" required>
+                    <input type="email" id="v-email" class="modern-input" placeholder="E-mail címe (nem nyilvános)" required>
+                </div>
+                
+                <select id="v-csillag" class="modern-input" style="cursor: pointer;">
+                    <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (Kiváló, 5 csillag)</option>
+                    <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (Jó, 4 csillag)</option>
+                    <option value="⭐⭐⭐">⭐⭐⭐ (Átlagos, 3 csillag)</option>
+                </select>
+
+                <textarea id="v-szoveg" class="modern-input" placeholder="Írja le tapasztalatait a munkánkkal kapcsolatban..." rows="5" style="resize: vertical;" required></textarea>
+                
+                <button type="submit" id="gomb-turkiz" style="width: 100%; border: none; padding: 16px; font-weight: bold; font-size: 16px;">Vélemény elküldése</button>
+            </form>
+        </div>
+    </main>
+
+    <footer id="fo-lablec">
+        <p>&copy; 2026 Családi Tisztaság. Minden jog fenntartva.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById('velemeny-form');
+            const kontener = document.getElementById('velemenyek-kontener');
+            const szerkesztIndexMezo = document.getElementById('szerkeszt-index');
+            const bekuldGomb = document.getElementById('gomb-turkiz');
+
+            // --- RECOV TRÜKK: Régi, hibás struktúrájú tesztadatok kigyomlálása ---
+            let nyersVelemenyek = JSON.parse(localStorage.getItem('takaritoVelemenyek')) || [];
+            let tisztaVelemenyek = nyersVelemenyek.filter(vel => vel && vel.id && vel.nev && vel.szoveg);
+            if (nyersVelemenyek.length !== tisztaVelemenyek.length) {
+                localStorage.setItem('takaritoVelemenyek', JSON.stringify(tisztaVelemenyek));
+            }
+            // -------------------------------------------------------------------
+
+            // Vélemények betöltése és kirajzolása
+            function velemenyekBetoltese() {
+                kontener.innerHTML = '';
+                let velemenyek = JSON.parse(localStorage.getItem('takaritoVelemenyek')) || [];
+                let sajatIDk = JSON.parse(localStorage.getItem('sajatVelemenyek')) || [];
+                
+                if (velemenyek.length === 0) {
+                    kontener.innerHTML = `<div id="ures-allapot" style="grid-column: 1 / -1;">Még nem érkezett értékelés. Legyen Ön az első!</div>`;
+                    return;
+                }
+
+                velemenyek.forEach((vel, index) => {
+                    const kartya = document.createElement('div');
+                    kartya.className = 'idovonal-tartalom anim-elem anim-lathato'; 
+                    kartya.style.margin = '0';
+                    kartya.style.textAlign = 'left';
+                    
+                    // Mindenki látja a nevet, csillagot, szöveget
+                    let belsoHTML = `
+                        <div style="color: #ffb703; font-size: 20px; margin-bottom: 10px;">${vel.csillag}</div>
+                        <p style="font-style: italic; color: #cbd5e1; margin-bottom: 20px; line-height: 1.6;">"${vel.szoveg}"</p>
+                        <strong style="color: #00f2fe;">— ${vel.nev}</strong>
+                    `;
+
+                    // Csak az látja a gombokat, aki beküldte (akinek a gépén egyezik az ID)
+                    if (vel.id && sajatIDk.includes(vel.id)) {
+                        belsoHTML += `
+                            <div class="akcio-gombok">
+                                <button class="M-gomb gomb-szerkeszt" onclick="velemenySzerkesztese(${index})">Módosítás</button>
+                                <button class="M-gomb gomb-torol" onclick="velemenyTorlese(${index})">Törlés</button>
+                            </div>
+                        `;
+                    }
+
+                    kartya.innerHTML = belsoHTML;
+                    kontener.appendChild(kartya);
+                });
+            }
+
+            // Beküldés és Szerkesztés mentése
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                
+                let velemenyek = JSON.parse(localStorage.getItem('takaritoVelemenyek')) || [];
+                let sajatIDk = JSON.parse(localStorage.getItem('sajatVelemenyek')) || [];
+                const idx = parseInt(szerkesztIndexMezo.value);
+
+                if (idx === -1) {
+                    // ÚJ VÉLEMÉNY LÉTREHOZÁSA
+                    const egyediID = 'vel_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                    
+                    const ujVelemeny = {
+                        id: egyediID,
+                        nev: document.getElementById('v-nev').value,
+                        email: document.getElementById('v-email').value,
+                        csillag: document.getElementById('v-csillag').value,
+                        szoveg: document.getElementById('v-szoveg').value
+                    };
+
+                    velemenyek.push(ujVelemeny);
+                    sajatIDk.push(egyediID); 
+                    localStorage.setItem('sajatVelemenyek', JSON.stringify(sajatIDk));
+                } else {
+                    // MEGLÉVŐ SZERKESZTÉSE
+                    velemenyek[idx].nev = document.getElementById('v-nev').value;
+                    velemenyek[idx].email = document.getElementById('v-email').value;
+                    velemenyek[idx].csillag = document.getElementById('v-csillag').value;
+                    velemenyek[idx].szoveg = document.getElementById('v-szoveg').value;
+                    
+                    szerkesztIndexMezo.value = "-1";
+                    bekuldGomb.innerText = "Vélemény elküldése";
+                }
+
+                localStorage.setItem('takaritoVelemenyek', JSON.stringify(velemenyek));
+                form.reset();
+                velemenyekBetoltese();
+            });
+
+            // Törlés funkció
+            window.velemenyTorlese = function(index) {
+                if(confirm("Biztosan törölni szeretné ezt a véleményt?")) {
+                    let velemenyek = JSON.parse(localStorage.getItem('takaritoVelemenyek')) || [];
+                    let sajatIDk = JSON.parse(localStorage.getItem('sajatVelemenyek')) || [];
+                    
+                    if(velemenyek[index]) {
+                        const torlendoID = velemenyek[index].id;
+                        velemenyek.splice(index, 1);
+                        localStorage.setItem('takaritoVelemenyek', JSON.stringify(velemenyek));
+                        
+                        sajatIDk = sajatIDk.filter(id => id !== torlendoID);
+                        localStorage.setItem('sajatVelemenyek', JSON.stringify(sajatIDk));
+                    }
+                    
+                    if(szerkesztIndexMezo.value == index) {
+                        szerkesztIndexMezo.value = "-1";
+                        bekuldGomb.innerText = "Vélemény elküldése";
+                        form.reset();
+                    }
+                    
+                    velemenyekBetoltese();
+                }
+            };
+
+            // Szerkesztési adatok formba töltése
+            window.velemenySzerkesztese = function(index) {
+                let velemenyek = JSON.parse(localStorage.getItem('takaritoVelemenyek')) || [];
+                const kijelölt = velemenyek[index];
+
+                if(kijelölt) {
+                    document.getElementById('v-nev').value = kijelölt.nev;
+                    document.getElementById('v-email').value = kijelölt.email;
+                    document.getElementById('v-csillag').value = kijelölt.csillag;
+                    document.getElementById('v-szoveg').value = kijelölt.szoveg;
+                    
+                    szerkesztIndexMezo.value = index;
+                    bekuldGomb.innerText = "Módosítások mentése";
+                    
+                    form.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            velemenyekBetoltese();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
